@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Superadmin Dashboard - KasirPro{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm px-4">
+    <a class="navbar-brand brand" href="#">
+        KasirPro
+    </a>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="text-secondary">
+            {{ current_user.name }}
+        </span>
+
+        <form method="POST" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-danger btn-sm">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<div class="container-fluid main-content">
+
+    <h3 class="fw-bold mb-1">Dashboard Superadmin</h3>
+
+    <p class="text-secondary mb-4">
+        Ringkasan aktivitas platform KasirPro.
+    </p>
+
+    <div class="row g-3">
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card p-3">
+                <p class="text-secondary mb-2">Total Pengguna</p>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card p-3">
+                <p class="text-secondary mb-2">Total Tenant</p>
+                <h2>{{ total_tenants }}</h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card p-3">
+                <p class="text-secondary mb-2">Total Cabang</p>
+                <h2>{{ total_stores }}</h2>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card p-3">
+                <p class="text-secondary mb-2">Tenant Aktif</p>
+                <h2>{{ active_tenants }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
