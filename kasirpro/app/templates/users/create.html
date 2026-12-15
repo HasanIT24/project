@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tambah Pengguna - KasirPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">Tambah Pengguna</h3>
+        <p class="text-muted">
+            Buat akun Admin Toko atau Kasir.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <h5 class="fw-bold mb-3">Informasi Akun</h5>
+
+                <div class="mb-3">
+                    {{ form.name.label(class="form-label") }}
+                    {{ form.name(class="form-control",
+                       placeholder="Nama lengkap pengguna") }}
+                    {% for error in form.name.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control",
+                       placeholder="nama@email.com") }}
+                    {% for error in form.email.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control",
+                       placeholder="Minimal 8 karakter") }}
+                    <div class="form-text">
+                        Wajib diisi jika email belum terdaftar.
+                        Jika email sudah terdaftar, password akun tidak diubah.
+                    </div>
+                    {% for error in form.password.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <hr>
+
+                <h5 class="fw-bold mb-3">Pengaturan Keanggotaan</h5>
+
+                <div class="mb-3">
+                    {{ form.tenant_id.label(class="form-label") }}
+                    {{ form.tenant_id(
+                        class="form-select",
+                        id="tenant_id"
+                    ) }}
+                    {% for error in form.tenant_id.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.role.label(class="form-label") }}
+                    {{ form.role(class="form-select") }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.store_ids.label(class="form-label") }}
+
+                    {{ form.store_ids(
+                        class="form-select",
+                        size="5",
+                        id="store_ids"
+                    ) }}
+
+                    <div class="form-text">
+                        Gunakan Ctrl (Windows) atau Command (Mac)
+                        untuk memilih beberapa cabang.
+                    </div>
+
+                    {% for error in form.store_ids.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Simpan Pengguna
+                </button>
+
+                <a href="{{ url_for('users.index') }}"
+                   class="btn btn-outline-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("tenant_id").addEventListener("change", function () {
+    const tenantId = this.value;
+
+    window.location.href =
+        "{{ url_for('users.create') }}" +
+        (tenantId ? "?tenant_id=" + tenantId : "");
+});
+</script>
+{% endblock %}

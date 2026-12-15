@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-2">Pilih Bisnis</h3>
+    <p class="text-muted">Pilih bisnis yang ingin Anda kelola.</p>
+
+    <form method="POST">
+        {{ csrf_token() }}
+
+        <div class="row g-3">
+            {% for membership in memberships %}
+            <div class="col-md-6 col-lg-4">
+                <label class="card h-100 p-3">
+                    <div class="form-check">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="tenant_id"
+                            value="{{ membership.tenant_id }}"
+                            required
+                        >
+                        <strong>{{ membership.tenant.business_name }}</strong>
+                    </div>
+                    <small class="text-muted mt-2">
+                        Role:
+                        {{ "Admin Toko" if membership.role == "store_admin" else "Kasir" }}
+                    </small>
+                </label>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="btn btn-primary mt-4" type="submit">
+            Lanjutkan
+        </button>
+    </form>
+</div>
+{% endblock %}

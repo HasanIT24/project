@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detail Tenant - KasirPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Detail Tenant</h3>
+            <p class="text-muted mb-0">Informasi bisnis pelanggan.</p>
+        </div>
+
+        <a href="{{ url_for('tenants.edit', tenant_id=tenant.id) }}"
+           class="btn btn-warning">
+            Edit Tenant
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">{{ tenant.business_name }}</h5>
+
+            <table class="table">
+                <tr>
+                    <th width="200">ID Tenant</th>
+                    <td>{{ tenant.id }}</td>
+                </tr>
+                <tr>
+                    <th>Nama Bisnis</th>
+                    <td>{{ tenant.business_name }}</td>
+                </tr>
+                <tr>
+                    <th>Slug</th>
+                    <td>{{ tenant.slug }}</td>
+                </tr>
+                <tr>
+                    <th>Nomor Telepon</th>
+                    <td>{{ tenant.phone or '-' }}</td>
+                </tr>
+                <tr>
+                    <th>Alamat</th>
+                    <td>{{ tenant.address or '-' }}</td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        {% if tenant.status == 'active' %}
+                            <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Nonaktif</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+
+            <form method="POST"
+                  action="{{ url_for('tenants.toggle_status', tenant_id=tenant.id) }}"
+                  onsubmit="return confirm('Apakah kamu yakin ingin mengubah status tenant ini?');">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                {% if tenant.status == 'active' %}
+                    <button type="submit" class="btn btn-danger">
+                        Nonaktifkan Tenant
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn btn-success">
+                        Aktifkan Tenant
+                    </button>
+                {% endif %}
+
+                <a href="{{ url_for('tenants.index') }}"
+                   class="btn btn-outline-secondary">
+                    Kembali
+                </a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

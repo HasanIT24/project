@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detail Cabang - KasirPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Detail Cabang</h3>
+            <p class="text-muted mb-0">
+                Informasi lengkap cabang bisnis.
+            </p>
+        </div>
+
+        <a href="{{ url_for('stores.edit', store_id=store.id) }}"
+           class="btn btn-warning">
+            Edit Cabang
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-4">{{ store.store_name }}</h5>
+
+            <table class="table">
+                <tr>
+                    <th width="200">ID Cabang</th>
+                    <td>{{ store.id }}</td>
+                </tr>
+
+                <tr>
+                    <th>Nama Cabang</th>
+                    <td>{{ store.store_name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Bisnis / Tenant</th>
+                    <td>
+                        <a href="{{ url_for('tenants.detail', tenant_id=store.tenant.id) }}">
+                            {{ store.tenant.business_name }}
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Nomor Telepon</th>
+                    <td>{{ store.phone or '-' }}</td>
+                </tr>
+
+                <tr>
+                    <th>Alamat</th>
+                    <td>{{ store.address or '-' }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td>
+                        {% if store.status == 'active' %}
+                            <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Nonaktif</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+
+            <form method="POST"
+                  action="{{ url_for('stores.toggle_status', store_id=store.id) }}"
+                  onsubmit="return confirm('Yakin ingin mengubah status cabang ini?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                {% if store.status == 'active' %}
+                    <button type="submit" class="btn btn-danger">
+                        Nonaktifkan Cabang
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn btn-success">
+                        Aktifkan Cabang
+                    </button>
+                {% endif %}
+
+                <a href="{{ url_for('stores.index') }}"
+                   class="btn btn-outline-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

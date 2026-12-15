@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manajemen Cabang - KasirPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Manajemen Toko / Cabang</h3>
+            <p class="text-muted mb-0">
+                Kelola seluruh cabang bisnis KasirPro.
+            </p>
+        </div>
+
+        <a href="{{ url_for('stores.create') }}"
+           class="btn btn-primary">
+            + Tambah Cabang
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Cabang</p>
+                    <h3 class="fw-bold">{{ total_stores }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Cabang Aktif</p>
+                    <h3 class="fw-bold text-success">
+                        {{ active_stores }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <form method="GET" class="row g-2 mb-4">
+
+                <div class="col-md-4">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Cari nama cabang atau bisnis..."
+                           value="{{ search }}">
+                </div>
+
+                <div class="col-md-3">
+                    <select name="tenant_id" class="form-select">
+                        <option value="">Semua Bisnis</option>
+
+                        {% for tenant in tenants %}
+                        <option value="{{ tenant.id }}"
+                            {% if selected_tenant == tenant.id %}selected{% endif %}>
+                            {{ tenant.business_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select name="status" class="form-select">
+                        <option value="">Semua Status</option>
+                        <option value="active"
+                            {% if status == 'active' %}selected{% endif %}>
+                            Aktif
+                        </option>
+                        <option value="inactive"
+                            {% if status == 'inactive' %}selected{% endif %}>
+                            Nonaktif
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">
+                        Filter
+                    </button>
+
+                    <a href="{{ url_for('stores.index') }}"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Cabang</th>
+                            <th>Bisnis / Tenant</th>
+                            <th>Telepon</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for store in stores %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td class="fw-semibold">
+                                {{ store.store_name }}
+                            </td>
+
+                            <td>
+                                {{ store.tenant.business_name }}
+                            </td>
+
+                            <td>{{ store.phone or '-' }}</td>
+
+                            <td>
+                                {% if store.status == 'active' %}
+                                    <span class="badge bg-success">
+                                        Aktif
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        Nonaktif
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end">
+                                <a href="{{ url_for('stores.detail', store_id=store.id) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Detail
+                                </a>
+
+                                <a href="{{ url_for('stores.edit', store_id=store.id) }}"
+                                   class="btn btn-sm btn-outline-warning">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="6"
+                                class="text-center text-muted py-4">
+                                Belum ada data cabang.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

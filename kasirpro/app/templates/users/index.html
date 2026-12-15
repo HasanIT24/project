@@ -1,0 +1,180 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manajemen Pengguna - KasirPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Manajemen Pengguna</h3>
+            <p class="text-muted mb-0">
+                Kelola Admin Toko dan Kasir KasirPro.
+            </p>
+        </div>
+
+        <a href="{{ url_for('users.create') }}"
+           class="btn btn-primary">
+            + Tambah Pengguna
+        </a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Keanggotaan</p>
+                    <h3 class="fw-bold">{{ total_users }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Keanggotaan Aktif</p>
+                    <h3 class="fw-bold text-success">{{ active_users }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <form method="GET" class="row g-2 mb-4">
+
+                <div class="col-md-3">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Cari nama atau email..."
+                           value="{{ search }}">
+                </div>
+
+                <div class="col-md-3">
+                    <select name="tenant_id" class="form-select">
+                        <option value="">Semua Tenant</option>
+                        {% for tenant in tenants %}
+                        <option value="{{ tenant.id }}"
+                            {% if tenant_id == tenant.id %}selected{% endif %}>
+                            {{ tenant.business_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select name="role" class="form-select">
+                        <option value="">Semua Role</option>
+                        <option value="store_admin"
+                            {% if role == 'store_admin' %}selected{% endif %}>
+                            Admin Toko
+                        </option>
+                        <option value="cashier"
+                            {% if role == 'cashier' %}selected{% endif %}>
+                            Kasir
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select name="status" class="form-select">
+                        <option value="">Semua Status</option>
+                        <option value="active"
+                            {% if status == 'active' %}selected{% endif %}>
+                            Aktif
+                        </option>
+                        <option value="inactive"
+                            {% if status == 'inactive' %}selected{% endif %}>
+                            Nonaktif
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-primary">Filter</button>
+                    <a href="{{ url_for('users.index') }}"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Pengguna</th>
+                            <th>Email</th>
+                            <th>Tenant</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for membership in memberships %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td class="fw-semibold">
+                                {{ membership.user.name }}
+                            </td>
+
+                            <td>{{ membership.user.email }}</td>
+
+                            <td>{{ membership.tenant.business_name }}</td>
+
+                            <td>
+                                {% if membership.role == 'store_admin' %}
+                                    <span class="badge bg-primary">Admin Toko</span>
+                                {% else %}
+                                    <span class="badge bg-info text-dark">Kasir</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if membership.status == 'active' %}
+                                    <span class="badge bg-success">Aktif</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Nonaktif</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end">
+                                <a href="{{ url_for('users.detail', membership_id=membership.id) }}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    Detail
+                                </a>
+
+                                <a href="{{ url_for('users.edit', membership_id=membership.id) }}"
+                                   class="btn btn-sm btn-outline-warning">
+                                    Edit
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="7"
+                                class="text-center text-muted py-4">
+                                Belum ada pengguna.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

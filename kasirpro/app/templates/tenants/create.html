@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tambah Tenant - KasirPro{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h3 class="fw-bold">Tambah Tenant</h3>
+        <p class="text-muted">Daftarkan bisnis baru ke KasirPro.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.business_name.label(class="form-label") }}
+                    {{ form.business_name(class="form-control",
+                       placeholder="Contoh: Toko Sinar Jaya") }}
+                    {% for error in form.business_name.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.phone.label(class="form-label") }}
+                    {{ form.phone(class="form-control",
+                       placeholder="Nomor telepon bisnis") }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.address.label(class="form-label") }}
+                    {{ form.address(class="form-control", rows="3",
+                       placeholder="Alamat lengkap bisnis") }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form.status.label(class="form-label") }}
+                    {{ form.status(class="form-select") }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Simpan Tenant
+                </button>
+
+                <a href="{{ url_for('tenants.index') }}"
+                   class="btn btn-outline-secondary">
+                    Kembali
+                </a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
